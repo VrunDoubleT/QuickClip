@@ -1,0 +1,47 @@
+appId: com.vrun.quickclip
+productName: QuickClip
+copyright: Copyright © 2026 Vrun
+
+directories:
+  output: dist-release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - '!**/*.map'
+
+extraResources:
+  - from: build/icon.ico
+    to: icon.ico
+
+# better-sqlite3 is a native module and must stay unpacked from the asar.
+asarUnpack:
+  - '**/node_modules/better-sqlite3/**'
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: '${productName} ${version} ${arch}.${ext}'
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: QuickClip
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+  artifactName: '${productName} Setup ${version}.${ext}'
+
+portable:
+  artifactName: '${productName}-Portable.${ext}'
+  unpackDirName: QuickClip
